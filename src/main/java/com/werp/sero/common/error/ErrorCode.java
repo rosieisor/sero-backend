@@ -14,10 +14,13 @@ public enum ErrorCode {
     EMPLOYEE_NOT_FOUND(HttpStatus.NOT_FOUND, "EMP001", "Employee not found"),
 
     /* CLIENT EMPLOYEE */
-    CLIENT_EMPLOYEE_NOT_FOUND(HttpStatus.NOT_FOUND,  "CEMP001", "Client employee not found"),
+    CLIENT_EMPLOYEE_NOT_FOUND(HttpStatus.NOT_FOUND, "CEMP001", "Client employee not found"),
 
     /* AUTH */
-    LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "AUTH001", "Login failed");
+    LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "AUTH001", "Login failed"),
+    EXPIRED_TOKEN(HttpStatus.UNAUTHORIZED, "AUTH002", "Expired token"),
+    INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "AUTH003", "Invalid token"),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "AUTH004", "Unauthorized");
 
     private final HttpStatus status;
     private final String code;
@@ -28,4 +31,4 @@ public enum ErrorCode {
         this.code = code;
         this.message = message;
     }
-    }
+}

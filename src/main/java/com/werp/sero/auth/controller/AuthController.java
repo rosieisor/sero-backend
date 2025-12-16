@@ -3,12 +3,16 @@ package com.werp.sero.auth.controller;
 import com.werp.sero.auth.dto.LoginRequestDTO;
 import com.werp.sero.auth.dto.LoginResponseDTO;
 import com.werp.sero.auth.service.AuthService;
+import com.werp.sero.security.dto.CustomUserDetails;
 import com.werp.sero.security.dto.enums.Type;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @Slf4j
@@ -31,5 +35,12 @@ public class AuthController {
         final LoginResponseDTO responseDto = authService.login(request, response, Type.CLIENT_EMPLOYEE);
 
         return ResponseEntity.ok(responseDto);
+    }
+
+    @GetMapping("test")
+    public String test(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        System.out.println(userDetails.getUsername());
+
+        return "clear";
     }
 }

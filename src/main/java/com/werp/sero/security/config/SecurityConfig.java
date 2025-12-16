@@ -1,5 +1,8 @@
 package com.werp.sero.security.config;
 
+import com.werp.sero.security.CustomAuthenticationEntryPoint;
+import com.werp.sero.security.jwt.JwtAuthenticationFilter;
+import com.werp.sero.security.jwt.JwtTokenProvider;
 import com.werp.sero.security.service.EmployeeUserDetailsService;
 import com.werp.sero.security.service.ClientEmployeeUserDetailsService;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +22,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @RequiredArgsConstructor
 @Configuration
@@ -26,6 +30,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     private final ClientEmployeeUserDetailsService clientEmployeeUserDetailsService;
     private final EmployeeUserDetailsService employeeUserDetailsService;
+    private final JwtTokenProvider jwtTokenProvider;
+    private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -66,6 +72,8 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .authenticationManager(authenticationManager)
+                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider)
+                        , UsernamePasswordAuthenticationFilter.class);
         ;
 
         return http.build();
@@ -85,6 +93,11 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .authenticationManager(authenticationManager)
+                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider)
+                        , UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(exception -> {
+                    exception.authenticationEntryPoint(customAuthenticationEntryPoint);
+                })
         ;
 
         return http.build();
